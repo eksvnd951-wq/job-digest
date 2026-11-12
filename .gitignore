@@ -1,2 +1,6 @@
 preview.html
 __pycache__/
+# PC에서 도는 로컬 창 방식의 기록 (GitHub와 따로 관리)
+seen_local.json
+local_digest.html
+local_run.log
