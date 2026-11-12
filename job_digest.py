@@ -136,16 +136,38 @@ def render(jobs, now):
     )
 
 
+def check_mail_settings():
+    """비밀값을 드러내지 않고 설정 상태만 출력한다. 문제가 있으면 이유를 남기고 멈춘다."""
+    user = os.environ.get("SMTP_USER", "").strip()
+    pw = os.environ.get("SMTP_PASS", "").replace(" ", "")
+    to = os.environ.get("MAIL_TO", "").strip()
+    host = os.environ.get("SMTP_HOST", "").strip() or "smtp.gmail.com"
+    print(f"[점검] 메일 서버: {host}")
+    print(f"[점검] SMTP_USER: {'비어 있음' if not user else '도메인 ' + user.split('@')[-1]}")
+    print(f"[점검] SMTP_PASS: {'비어 있음' if not pw else f'{len(pw)}자'} (Gmail 앱 비밀번호는 16자)")
+    print(f"[점검] MAIL_TO: {'비어 있음' if not to else '도메인 ' + to.split('@')[-1]}")
+    problems = [n for n, v in (("SMTP_USER", user), ("SMTP_PASS", pw), ("MAIL_TO", to)) if not v]
+    if problems:
+        sys.exit(f"[오류] 비밀값이 비어 있습니다: {', '.join(problems)}. Settings → Secrets and variables → Actions에서 등록하세요.")
+    if host == "smtp.gmail.com" and not user.endswith(("@gmail.com", "@googlemail.com")):
+        print("[경고] 메일 서버는 Gmail인데 SMTP_USER가 Gmail 주소가 아닙니다. 보내는 Gmail 주소를 넣으세요.")
+    return user, pw, to, host
+
+
 def send(subject, body):
+    user, pw, to, host = check_mail_settings()
     msg = MIMEText(body, "html", "utf-8")
     msg["Subject"] = subject
-    msg["From"] = os.environ["SMTP_USER"]
-    msg["To"] = os.environ["MAIL_TO"]
-    host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.environ.get("SMTP_PORT", "465"))
-    with smtplib.SMTP_SSL(host, port, timeout=30) as s:
-        s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASS"])
-        s.send_message(msg)
+    msg["From"] = user
+    msg["To"] = to
+    port = int(os.environ.get("SMTP_PORT", "").strip() or "465")
+    try:
+        with smtplib.SMTP_SSL(host, port, timeout=30) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+    except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected) as e:
+        sys.exit(f"[오류] 메일 서버 로그인 실패 ({type(e).__name__}). SMTP_PASS가 Gmail 앱 비밀번호(16자)인지, "
+                 f"SMTP_USER가 그 앱 비밀번호를 만든 Gmail 주소인지 확인하세요.")
 
 
 def main():

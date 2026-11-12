@@ -30,6 +30,8 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}  # 선택 (비우면 Gmail)
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}  # 선택 (비우면 465)
         run: python job_digest.py
       - name: Save seen list
         run: |
