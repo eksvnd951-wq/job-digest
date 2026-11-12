@@ -1,0 +1,40 @@
+name: job-digest
+
+on:
+  schedule:
+    # 한국시간 08, 12, 17, 21시 (UTC 기준으로 적음). GitHub 사정으로 몇십 분 늦게 돌 수 있음.
+    - cron: "0 23 * * *"
+    - cron: "0 3 * * *"
+    - cron: "0 8 * * *"
+    - cron: "0 12 * * *"
+  workflow_dispatch: {}  # Actions 탭에서 수동 실행용
+
+permissions:
+  contents: write  # 보낸 공고 목록(seen.json)을 저장소에 다시 저장
+
+concurrency:
+  group: job-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch and mail
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python job_digest.py
+      - name: Save seen list
+        run: |
+          git config user.name "job-digest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add seen.json
+          git diff --cached --quiet || git commit -m "Update seen jobs"
+          git push
