@@ -39,6 +39,7 @@ QUERIES = [
     "soybean",
     '"computer vision"',
     '"precision agriculture"',
+    "postdoctoral agriculture",
 ]
 
 # (정규식, 점수, 화면에 보일 이름). 제목과 요약에서 찾는다.
@@ -46,10 +47,10 @@ POSITIVE = [
     (r"phenotyp", 3, "phenotyping"),
     (r"phenomic", 3, "phenomics"),
     (r"soybean|legume", 3, "soybean/legume"),
-    (r"\bplant", 2, "plant"),
-    (r"\bcrop", 2, "crop"),
+    (r"\bplants?\b", 2, "plant"),  # 단어 끝까지 맞춤 (Plantation St 같은 주소 제외)
+    (r"\bcrops?\b", 2, "crop"),
     (r"breeding", 2, "breeding"),
-    (r"agricult|agronom", 2, "agriculture"),
+    (r"agricult|agronom|horticult", 2, "agriculture"),
     (r"computer vision|image analysis|imaging", 2, "imaging/vision"),
     (r"deep learning|machine learning|artificial intelligence|\bAI\b", 1, "AI/ML"),
     (r"genomic|genetic|\bQTL\b|\bGWAS\b", 1, "genetics"),
@@ -62,9 +63,14 @@ NEGATIVE = [  # 교수직 제외, 분야 밖 공고 감점 (제목 기준)
     (r"\bdean\b|director|manager|coordinator", -3),
     (r"adjunct|part-time|undergraduate|graduate student", -4),
     (r"technician|technologist|assistant\b", -1),
+    (r"ecolog|evolution|marine|ocean|wildlife|fisher|forest|entomolog|chemistry|physics|astronom", -2),  # 일반 자연과학
 ]
-# 이 중 하나는 걸려야 보여준다 (의학 유전학, 일반 AI 공고 제외)
-DOMAIN = {"phenotyping", "phenomics", "soybean/legume", "plant", "crop", "breeding", "agriculture"}
+# 의대·병원 소속이면 제외 (기관명·직위 기준)
+MEDICAL_EMPLOYER = r"medical|medicine|health|hospital|clinic|cancer|children'?s|nursing|pharmac|dental|veterinary"
+# 요약에 동물·사람 연구 단어가 있으면 감점 (마우스 표현형 분석, 마우스 교배 공고 등)
+BIOMEDICAL_TEXT = (r"\bmice\b|\bmouse\b|murine|rodent|zebrafish|\bpatients?\b|clinical|biomedical|\bhuman\b|disease model", -4)
+# 이 중 하나는 걸려야 보여준다. phenotyping·breeding만으로는 통과 못 함 (마우스 표현형·교배 공고가 섞였음)
+DOMAIN = {"soybean/legume", "plant", "crop", "agriculture"}
 MIN_SCORE = 3
 MAX_ITEMS = 30          # 화면·페이지에 보일 최대 건수
 NEW_WINDOW = timedelta(hours=24)  # 이 시간 안에 처음 본 공고에 NEW 표시
@@ -114,9 +120,13 @@ def score(job):
     country = re.search(r"\(([A-Z]{2})\)\s*$", job["location"])
     if (country and country.group(1) != "US") or not DOMAIN & set(hits):  # 미국 공고, 식물·농업 분야만
         return -99, hits
+    if re.search(MEDICAL_EMPLOYER, f"{job['employer']} {job['position']}", re.I):
+        return -99, hits
     for pat, w in NEGATIVE:
         if re.search(pat, job["position"], re.I):
             s += w
+    if re.search(BIOMEDICAL_TEXT[0], job["desc"], re.I):
+        s += BIOMEDICAL_TEXT[1]
     return s, hits
 
 
