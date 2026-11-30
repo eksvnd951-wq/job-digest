@@ -1,6 +1,6 @@
 # 공고 다이제스트
 
-마지막 갱신: **2026-11-30 21:53 KST** · 조건에 맞는 공고 6건 · 🆕 최근 24시간 새 공고 0건
+마지막 갱신: **2026-12-01 05:52 KST** · 조건에 맞는 공고 7건 · 🆕 최근 24시간 새 공고 0건
 
 하루 4번(8·12·17·21시) GitHub Actions가 자동으로 갱신합니다. 출처: Inside Higher Ed RSS.
 
@@ -19,6 +19,9 @@
 5. **[Post-Doctoral Associate-Ad-Nankar](https://careers.insidehighered.com/job/3573759/post-doctoral-associate-ad-nankar/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-11-12  
    맞는 이유: agriculture, postdoc
-6. **[Postdoctoral Research Scholar](https://careers.insidehighered.com/job/3503366/postdoctoral-research-scholar/)** (점수 4)  
+6. **[Postdoctoral Research Scholar](https://careers.insidehighered.com/job/3536860/postdoctoral-research-scholar/)** (점수 4)  
+   NC State University · Raleigh, NC · 게시 2026-08-07  
+   맞는 이유: crop, postdoc
+7. **[Postdoctoral Research Scholar](https://careers.insidehighered.com/job/3503366/postdoctoral-research-scholar/)** (점수 4)  
    NC State University · Raleigh, NC · 게시 2026-05-13  
    맞는 이유: crop, postdoc
