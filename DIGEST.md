@@ -1,25 +1,25 @@
 # 공고 다이제스트
 
-마지막 갱신: **2026-12-06 20:21 KST** · 조건에 맞는 공고 8건 · 🆕 최근 24시간 새 공고 6건
+마지막 갱신: **2026-12-07 01:50 KST** · 조건에 맞는 공고 8건 · 🆕 최근 24시간 새 공고 0건
 
 하루 4번(8·12·17·21시) GitHub Actions가 자동으로 갱신합니다. 출처: Inside Higher Ed RSS.
 
-1. 🆕 **[Post-Doctoral Associate - Pickering Lab](https://careers.insidehighered.com/job/3583018/post-doctoral-associate-pickering-lab/)** (점수 4)  
+1. **[Post-Doctoral Associate - Pickering Lab](https://careers.insidehighered.com/job/3583018/post-doctoral-associate-pickering-lab/)** (점수 4)  
    The University of Georgia · Athens Area · 게시 2026-12-05  
    맞는 이유: crop, postdoc
-2. 🆕 **[Research Associate Life Science (Biswal)](https://careers.insidehighered.com/job/3583572/research-associate-life-science-biswal-/)** (점수 4)  
+2. **[Research Associate Life Science (Biswal)](https://careers.insidehighered.com/job/3583572/research-associate-life-science-biswal-/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-12-05  
    맞는 이유: agriculture, research scientist
-3. 🆕 **[Post-Doctoral Associate-Ad-Nankar](https://careers.insidehighered.com/job/3583108/post-doctoral-associate-ad-nankar/)** (점수 4)  
+3. **[Post-Doctoral Associate-Ad-Nankar](https://careers.insidehighered.com/job/3583108/post-doctoral-associate-ad-nankar/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-12-05  
    맞는 이유: agriculture, postdoc
-4. 🆕 **[Post-Doctoral Associate-Dutta](https://careers.insidehighered.com/job/3583086/post-doctoral-associate-dutta/)** (점수 4)  
+4. **[Post-Doctoral Associate-Dutta](https://careers.insidehighered.com/job/3583086/post-doctoral-associate-dutta/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-12-05  
    맞는 이유: plant, postdoc
-5. 🆕 **[Post-Doctoral Associate - Switchgrass and Turfgrass Disease Management](https://careers.insidehighered.com/job/3583025/post-doctoral-associate-switchgrass-and-turfgrass-disease-management/)** (점수 4)  
+5. **[Post-Doctoral Associate - Switchgrass and Turfgrass Disease Management](https://careers.insidehighered.com/job/3583025/post-doctoral-associate-switchgrass-and-turfgrass-disease-management/)** (점수 4)  
    The University of Georgia · Griffin Area · 게시 2026-12-05  
    맞는 이유: plant, postdoc
-6. 🆕 **[Post-Doctoral Associate AD- Biswal](https://careers.insidehighered.com/job/3582985/post-doctoral-associate-ad-biswal/)** (점수 4)  
+6. **[Post-Doctoral Associate AD- Biswal](https://careers.insidehighered.com/job/3582985/post-doctoral-associate-ad-biswal/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-12-05  
    맞는 이유: agriculture, postdoc
 7. **[Post Doctoral Fellow](https://careers.insidehighered.com/job/3579702/post-doctoral-fellow/)** (점수 4)  
