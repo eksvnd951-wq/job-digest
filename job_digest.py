@@ -138,7 +138,20 @@ def meta_line(j):
     ] if x)
 
 
-def render_html(jobs, now, title):
+PUBLIC_NOTE = ("미국 대학·연구기관의 식물·작물·농업 분야 포닥·연구직 공고만 골라 "
+               "하루 4번(한국시간 8·12·17·21시) 자동 갱신합니다. 점수는 키워드 일치 정도이며, 지원 전 원문 공고를 확인하세요.")
+
+
+def html_page(title, body):
+    return (
+        "<!doctype html><html lang='ko'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        f"<title>{html.escape(title)}</title></head>"
+        f"<body style='margin:0;padding:16px;background:#fff;color:#222'>{body}</body></html>"
+    )
+
+
+def render_html(jobs, now, title, note="ScholarshipDB와 LinkedIn 공고는 각 사이트 알림으로 따로 옵니다."):
     rows = []
     for j in jobs:
         badge = "<span style='background:#e33;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px'>NEW</span> " if j["new"] else ""
@@ -153,7 +166,7 @@ def render_html(jobs, now, title):
         f"<h3>{html.escape(title)}</h3>"
         f"<ol>{''.join(rows) or '<li>조건에 맞는 공고가 없습니다.</li>'}</ol>"
         f"<p style='color:#888;font-size:12px'>{now:%Y-%m-%d %H:%M} KST 기준 · 출처: Inside Higher Ed RSS (검색어 {len(QUERIES)}개, 미국·식물/농업 분야, 교수직·의학 분야 제외). "
-        f"ScholarshipDB와 LinkedIn 공고는 각 사이트 알림으로 따로 옵니다.</p></div>"
+        f"{html.escape(note)}</p></div>"
     )
 
 
@@ -262,11 +275,7 @@ def main(mode):
     if mode == "local":
         page = HERE / "local_digest.html"
         title = f"공고 다이제스트 · {now:%m/%d %H시} · 새 공고 {len(fresh)}건 / 맞는 공고 {len(matches)}건"
-        page.write_text(
-            f"<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>{html.escape(title)}</title></head>"
-            f"<body>{render_html(matches, now, title)}</body></html>",
-            encoding="utf-8",
-        )
+        page.write_text(html_page(title, render_html(matches, now, title)), encoding="utf-8")
         if fresh or first_run:
             webbrowser.open(page.as_uri())
             print("브라우저 창을 열었음")
@@ -274,7 +283,13 @@ def main(mode):
             print("새 공고 없음, 창을 열지 않음")
     elif mode == "page":
         (HERE / "DIGEST.md").write_text(render_md(matches, now, n_recent), encoding="utf-8")
-        print("DIGEST.md 갱신")
+        # GitHub Pages로 공유하는 웹 페이지 (PC 창과 같은 형식)
+        title = f"공고 다이제스트 · {now:%m/%d %H시} 갱신 · 맞는 공고 {len(matches)}건 (NEW {n_recent}건)"
+        docs = HERE / "docs"
+        docs.mkdir(exist_ok=True)
+        (docs / "index.html").write_text(html_page(title, render_html(matches, now, title, PUBLIC_NOTE)), encoding="utf-8")
+        (docs / ".nojekyll").touch()
+        print("DIGEST.md, docs/index.html 갱신")
     elif mode == "mail":
         if fresh:
             send(f"[공고] 새 공고 {len(fresh)}건 · {now:%m/%d %H시}", render_html(fresh, now, f"새 공고 {len(fresh)}건"))
