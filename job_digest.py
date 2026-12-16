@@ -143,8 +143,8 @@ def derive(raw):
     avoid = raw.get("avoid", [])
     if not (isinstance(avoid, list) and all(isinstance(x, str) for x in avoid)):
         sys.exit("[error] profile.toml: avoid must be a list of strings")
-    if avoid:
-        pen["avoid"] = [-3, ", ".join(avoid)]
+    for i, words_ in enumerate(avoid, 1):
+        pen[f"avoid {i}"] = [-3, words_]
     queries = []
     for w in topics.values():
         for t in (t.strip() for t in w.split(",")):
@@ -167,6 +167,9 @@ def compile_profile(raw):
             seen_q.add(q.lower())
             queries.append(q)
     keywords = {**d_kw, **raw.get("keywords", {})}  # an explicit entry overrides a derived one with the same label
+    countries = raw.get("countries", search.get("countries", []))
+    if isinstance(countries, str):  # accept countries = "US"
+        countries = [countries]
     p = {
         "L": LABELS[lang],
         "tz": timezone(timedelta(hours=off)),
@@ -174,7 +177,7 @@ def compile_profile(raw):
         "note": raw.get("note", "").strip(),
         "sources": search.get("sources") or ["https://careers.insidehighered.com"],
         "queries": queries,
-        "countries": set(raw["countries"] if "countries" in raw else search.get("countries", [])),
+        "countries": {c.strip().upper() for c in countries},
         "min_score": match.get("min_score", 3),
         "max_items": match.get("max_items", 30),
         "new_hours": match.get("new_hours", 24),
@@ -186,7 +189,7 @@ def compile_profile(raw):
     }
     unknown = p["required"] - {label for label, _, _ in p["kw"]}
     if unknown:
-        sys.exit(f"[error] profile.toml: match.required labels not in keywords: {', '.join(sorted(unknown))}")
+        sys.exit(f"[error] profile.toml: [match] required labels not found in topics, fields or [keywords]: {', '.join(sorted(unknown))}")
     if not p["queries"]:
         sys.exit("[error] profile.toml: add plain-word topics or [search].queries")
     return p

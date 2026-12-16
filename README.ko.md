@@ -26,7 +26,7 @@
 ### B. 직접 설정 (브라우저만 사용)
 
 1. **Use this template** → 내 저장소 생성
-2. [`examples/`](examples/)의 예시 프로필 하나를 `profile.toml`에 덮어쓰기, 또는 `profile.toml` 첫 블록(간단 모드) 수정
+2. [`examples/`](examples/)의 예시 프로필 하나를 `profile.toml`에 덮어쓰기, 또는 `profile.toml` 첫 블록(간단 모드) 수정 후 *Optional fine-tuning* 아래 전부 삭제 (작성자 분야용 설정임)
 3. `language`, `utc_offset` 설정
 4. `.github/workflows/job-digest.yml`의 `cron:` 시각 수정 (UTC 기준)
 5. **Actions** → **job-digest** → **Run workflow**
@@ -44,7 +44,7 @@
   topics = ["phenotyping", "plant breeding"]     # 연구 주제, 각 3점. * 없는 단어는 검색어로도 사용
   fields = ["plant", "crop", "agricult*"]        # 연구 분야, 각 2점. 공고에 1개 이상 있어야 함
   positions = ["postdoc", "research scientist"]  # 지원 직위, 각 2점
-  avoid = ["clinical, medical", "director*"]     # 제목에 있으면 각 -3점
+  avoid = ["clinical, medical", "director*"]     # 제목에 나온 항목마다 -3점
   countries = ["US"]                             # 국가 코드, []이면 전체
   language = "ko"                                # 페이지 언어: "en" 또는 "ko"
   utc_offset = 9                                 # UTC 기준 시차(시간)
@@ -139,6 +139,9 @@
   ```
   0 8,12,17,21 * * * cd /path/to/job-digest && python3 job_digest.py local >> local_run.log 2>&1
   ```
+
+- cron 기본 `python3`는 3.11 미만일 수 있음 → 3.11 이상 인터프리터의 전체 경로 사용 (`which python3.11`)
+
 
   - cron 환경에서는 브라우저 창이 열리지 않을 수 있음. `local_digest.html`은 계속 갱신, 알림은 `mail` 사용
 

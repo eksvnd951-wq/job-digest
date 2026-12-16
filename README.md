@@ -25,7 +25,7 @@ Local runs and Claude Code need **Python 3.11+**. Route B runs on GitHub only an
 ### B. By hand (browser only)
 
 1. **Use this template** → create your repo.
-2. Copy a file from [`examples/`](examples/) over `profile.toml`, or edit the top block of `profile.toml`.
+2. Copy a file from [`examples/`](examples/) over `profile.toml`, or edit the top block of `profile.toml` and delete everything under *Optional fine-tuning* (it is tuned for the author's field).
 3. Set `language` and `utc_offset`.
 4. Edit the `cron:` hours in `.github/workflows/job-digest.yml`. They are UTC.
 5. **Actions** → **job-digest** → **Run workflow**.
@@ -41,7 +41,7 @@ The top block is all most people need:
 topics = ["phenotyping", "plant breeding"]     # 3 points each; plain words are also search terms
 fields = ["plant", "crop", "agricult*"]        # 2 points each; a job must mention at least one
 positions = ["postdoc", "research scientist"]  # +2 each
-avoid = ["clinical, medical", "director*"]     # -3 each, title only
+avoid = ["clinical, medical", "director*"]     # -3 per item that appears in the title
 countries = ["US"]                             # [] keeps every country
 language = "en"                                # "en" or "ko"
 utc_offset = -5                                # hours from UTC
@@ -133,6 +133,9 @@ Register-ScheduledTask -TaskName JobDigest -Action $act -Trigger $trg -Settings 
 ```
 0 8,12,17,21 * * * cd /path/to/job-digest && python3 job_digest.py local >> local_run.log 2>&1
 ```
+
+Use the full path of a Python 3.11+ interpreter (`which python3.11`); cron's default `python3` may be older.
+
 
 cron may not be able to open a browser window; `local_digest.html` is still written. Use `mail` for a notification.
 

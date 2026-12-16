@@ -74,8 +74,8 @@ assert ("postdoc", 2) in labels(p, "kw")
 assert [l for l, _ in labels(p, "title_pen")] == ["not faculty", "not staff", "not phd student"]
 assert all(pts == -4 for _, pts in labels(p, "title_pen"))
 assert simple()["kw"] == [] and simple()["title_pen"] == []
-# avoid: one title penalty of -3
-assert labels(simple(avoid=["dean", "clinical, nurs*"]), "title_pen") == [("avoid", -3)]
+# avoid: one -3 title penalty per item
+assert labels(simple(avoid=["dean", "clinical, nurs*"]), "title_pen") == [("avoid 1", -3), ("avoid 2", -3)]
 # unknown position exits with the list of names
 try:
     simple(positions=["wizard"])
@@ -93,3 +93,7 @@ p = simple(positions=["postdoc"], topics=["plant"], fields=["crop"])
 j = {"position": "Assistant Professor, Plant Science", "employer": "", "desc": "crop", "location": ""}
 assert score(j, p) == (3 + 2 - 4, ["plant", "crop"])
 print("ok")
+
+# countries: a bare string and lower case both work
+assert compile_profile({"topics": ["soil"], "countries": "us"})["countries"] == {"US"}
+print("ok (countries)")

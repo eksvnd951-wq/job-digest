@@ -3,8 +3,8 @@ language = "en"
 utc_offset = 0
 note = "Materials science research scientist ads in the US, ranked by keyword match. Check the original ad before applying."
 
-positions = ["research scientist", "staff"]
-avoid = ["biomedical, clinical", "intern, internship, technician*"]
+positions = ["research scientist"]   # covers staff scientist; unchosen staff/technician roles lose points
+avoid = ["biomedical, clinical", "intern, internship"]
 countries = ["US"]
 
 [topics]
