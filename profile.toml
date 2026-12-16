@@ -1,0 +1,83 @@
+# job-digest profile: everything that makes the digest yours lives in this file.
+# Starting fresh? Copy a file from examples/ over this one, or edit the first block and
+# delete the "Optional fine-tuning" part. With Claude Code, run /setup and it is done for you.
+#
+# Words are case-insensitive and matched as whole words:
+#   plant        -> plant, plants          (a plain word also matches its plural)
+#   phenotyp*    -> phenotype, phenotyping (* at the end = any ending)
+#   *chemistry   -> chemistry, biochemistry (* at the start = any beginning)
+#   "soybean, legume"                       (commas list alternatives that count as one hit)
+
+language = "ko"        # page language: "en" or "ko"
+utc_offset = 9         # your time zone in hours from UTC
+note = "미국 대학·연구기관의 식물·작물·농업 분야 포닥·연구직 공고만 골라 하루 4번 자동 갱신합니다. 점수는 키워드 일치 정도이며, 지원 전 원문 공고를 확인하세요."
+
+# Positions you want: postdoc, research scientist, faculty, staff, phd student.
+# The ones you leave out lose points when they appear in a job title (except postdoc and research scientist).
+positions = ["postdoc", "research scientist"]
+# Words that push a job down when they appear in its title.
+avoid = [
+  "clinical, medicine, medical, nursing, patient*, cancer, neuro*, psychiatr*",
+  "dean, director*, manager*, coordinator*",
+]
+# Keep jobs in these countries only (country code at the end of the location, e.g. "(CN)"). [] keeps all.
+countries = ["US"]
+
+# Your research topics: 3 points each. Plain words are also used as search terms.
+# A simple list works too:  topics = ["phenotyping", "plant breeding"]
+# The table form below sets the label shown under "why it matched".
+[topics]
+phenotyping = "phenotyp*"
+phenomics = "phenomic*"
+"soybean/legume" = "soybean, legume"
+
+# Your broad field: 2 points each, and a job must mention at least one of them.
+[fields]
+plant = "plant"
+crop = "crop"
+agriculture = "agricult*, agronom*, horticult*"
+
+# ---------------- Optional fine-tuning (safe to delete) ----------------
+
+[search]
+# Extra search terms (added to your plain-word topics). Put a phrase in double quotes for an exact match.
+queries = [
+  'phenomics',
+  'phenotyping',
+  '"plant breeding"',
+  '"plant science"',
+  '"crop science"',
+  'soybean',
+  '"computer vision"',
+  '"precision agriculture"',
+  'postdoctoral agriculture',
+]
+# Job boards (Madgex boards with a /jobsrss/ feed). Default: Inside Higher Ed.
+sources = ["https://careers.insidehighered.com"]
+
+[match]
+min_score = 3          # show jobs scoring at least this much
+max_items = 30         # longest list on the page
+new_hours = 24         # NEW badge for jobs first seen within this many hours
+required = ["soybean/legume"]   # extra labels that also satisfy the "must mention a field" rule
+
+# label = [points, "words"], checked against the title, employer and summary.
+[keywords]
+breeding = [2, "breeding"]
+"imaging/vision" = [2, "computer vision, image analysis, imaging"]
+"AI/ML" = [1, "deep learning, machine learning, artificial intelligence, AI"]
+genetics = [1, "genomic*, genetic*, QTL, GWAS"]
+
+# Same format with negative points, checked against the job title only.
+[title_penalties]
+"part-time" = [-4, "part-time"]
+assistant = [-1, "assistant"]
+"other sciences" = [-2, "*ecolog*, evolution*, marine, ocean*, wildlife, fisher*, forest*, entomolog*, *chemistry, *physics, astronom*"]
+
+# Same format, checked against the job summary (catches mouse and human studies).
+[summary_penalties]
+biomedical = [-4, "mice, mouse, murine, rodent*, zebrafish, patient, clinical, biomedical, human, disease model"]
+
+[exclude]
+# Drop the job when the employer name or the title contains any of these words.
+employers = "medical, medicine, health*, hospital*, clinic*, cancer, children's, childrens, nursing, pharmac*, dental, veterinar*"

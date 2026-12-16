@@ -1,44 +1,164 @@
-# 공고 다이제스트 (하루 4번)
+# job-digest
 
-Inside Higher Ed의 공고를 하루 4번(한국시간 8·12·17·21시) 모아, 프로필과 맞는 공고만 골라 보여줍니다.
-보는 곳은 두 군데입니다.
+A ranked list of academic job ads that match your research profile, refreshed on a schedule.
 
-| 보는 곳 | 어떻게 | 조건 |
-|---|---|---|
-| **PC 브라우저 창** | 새 공고가 있으면 그 시각에 브라우저 창이 자동으로 열림. 없으면 안 열림 | PC가 켜져 있고 로그인돼 있어야 함. 꺼져 있던 시간대는 다음에 켤 때 한 번 실행 |
-| **GitHub 웹 페이지** | 저장소의 [`DIGEST.md`](DIGEST.md)가 자동 갱신됨. 폰의 GitHub 앱이나 브라우저에서 확인 | PC가 꺼져 있어도 됨 |
-| **공유 링크 (GitHub Pages)** | PC 창과 같은 형식의 `docs/index.html`이 자동 갱신됨. 링크만 있으면 누구나 볼 수 있음 | 저장소 공개 + Settings → Pages에서 `main` 브랜치 `/docs` 폴더 선택 |
+![screenshot](assets/screenshot.png)
 
-- **고르는 기준:** 미국, 식물·작물·농업·육종·표현체 분야, 포닥·연구직. 교수직·강사·의학 분야는 감점하거나 제외합니다.
-- **NEW 표시:** 처음 본 지 24시간이 안 된 공고에 붙습니다.
-- **ScholarshipDB, LinkedIn:** 자동 수집이 막혀 있어 여기서는 다루지 않습니다. 각 사이트의 알림을 그대로 쓰세요.
+[한국어 README](README.ko.md)
 
-## PC 브라우저 창 (Windows 작업 스케줄러)
-작업 이름 `JobDigest`로 등록돼 있습니다. 실행 명령은 `pythonw.exe job_digest.py local`입니다.
+## Why
 
-| 하고 싶은 것 | 방법 |
-|---|---|
-| 지금 바로 한 번 실행 | 작업 스케줄러 → 작업 스케줄러 라이브러리 → `JobDigest` → 오른쪽 **실행** |
-| 잠시 끄기 / 다시 켜기 | 같은 곳에서 **사용 안 함** / **사용** |
-| 마지막 결과 다시 보기 | 이 폴더의 `local_digest.html` 열기 |
-| 오류 확인 | 이 폴더의 `local_run.log` |
+- **No API keys.** Reads public job-board RSS feeds.
+- **No dependencies.** One Python file, standard library only.
+- **Read it where you like.** A GitHub Pages page, a desktop browser window, or email.
 
-## GitHub 웹 페이지 (GitHub Actions)
-`.github/workflows/job-digest.yml`이 하루 4번 `python job_digest.py page`를 돌려 `DIGEST.md`를 갱신합니다.
-지금 바로 갱신하려면 Actions → **job-digest** → **Run workflow**를 누르세요. 예약 실행은 몇십 분 늦게 돌 때가 있습니다.
+## Quick start
 
-## 조정하는 곳 (`job_digest.py` 위쪽)
-| 바꾸고 싶은 것 | 고칠 곳 |
-|---|---|
-| 검색어 | `QUERIES` |
-| 점수 주는 단어와 가중치 | `POSITIVE`, `NEGATIVE` |
-| 반드시 걸려야 하는 분야 | `DOMAIN` |
-| 최소 점수, 최대 건수, NEW 기간 | `MIN_SCORE`(3), `MAX_ITEMS`(30), `NEW_WINDOW`(24시간) |
+Local runs and Claude Code need **Python 3.11+**. Route B runs on GitHub only and needs nothing installed.
 
-고친 뒤에는 GitHub에도 올려야 웹 페이지 쪽에 반영됩니다(`git pull` 후 `git push`).
+### A. With Claude Code (2 minutes)
 
-## 실행 방식
-```bash
-python job_digest.py preview
+1. **Use this template** → create your repo, then `git clone` **your new repo**. Do not clone this one: its `origin` would be the author's repo and `git push` fails.
+2. Run `claude` in the folder, then type `/setup`.
+3. Give it your CV. It writes a private `me.md`, drafts `profile.toml`, previews your matches, tunes them with you and sets up a schedule.
+
+### B. By hand (browser only)
+
+1. **Use this template** → create your repo.
+2. Copy a file from [`examples/`](examples/) over `profile.toml`, or edit the top block of `profile.toml`.
+3. Set `language` and `utc_offset`.
+4. Edit the `cron:` hours in `.github/workflows/job-digest.yml`. They are UTC.
+5. **Actions** → **job-digest** → **Run workflow**.
+6. **Settings** → **Pages** → Deploy from a branch → `main`, `/docs`. Open `https://<user>.github.io/<repo>/`.
+
+To try a profile locally: `python job_digest.py`, then open `preview.html`.
+
+## profile.toml
+
+The top block is all most people need:
+
+```toml
+topics = ["phenotyping", "plant breeding"]     # 3 points each; plain words are also search terms
+fields = ["plant", "crop", "agricult*"]        # 2 points each; a job must mention at least one
+positions = ["postdoc", "research scientist"]  # +2 each
+avoid = ["clinical, medical", "director*"]     # -3 each, title only
+countries = ["US"]                             # [] keeps every country
+language = "en"                                # "en" or "ko"
+utc_offset = -5                                # hours from UTC
 ```
-아무 기록도 바꾸지 않고 `preview.html`만 만듭니다. 그 밖의 방식은 `local`(PC 창), `page`(DIGEST.md), `mail`(메일, `SMTP_USER`·`SMTP_PASS`·`MAIL_TO` 필요)입니다.
+
+- `positions`: choose from `postdoc`, `research scientist`, `faculty`, `staff`, `phd student`. `faculty`, `staff` and `phd student` cost −4 in a title when you did not choose them.
+- `topics` and `fields` can also be tables (`[topics]`, then `label = "words"`). The label is shown as the match reason.
+- Topics, fields and keywords are matched in the title, employer and summary. `avoid` and `[title_penalties]` check the title only.
+- `countries`: the ISO code at the end of an ad's location, e.g. `(CN)`.
+
+Word rules (comma-separated, whole words, case-insensitive):
+
+| Pattern | Matches |
+|---|---|
+| `plant` | plant, plants (plural included) |
+| `phenotyp*` | phenotype, phenotyping (prefix match) |
+| `*chemistry` | chemistry, biochemistry (suffix match) |
+| `"soybean, legume"` | either word, counted once |
+| `AI`, `QTL` | case-sensitive (ALL-CAPS terms of 4 letters or fewer) |
+
+### Fine-tuning (optional)
+
+Everything below "Optional fine-tuning" in `profile.toml` is optional and safe to delete.
+
+| Section | What it does |
+|---|---|
+| `[search]` | `queries`: extra search terms (quote phrases; each pulls the newest 20 ads per source). `sources`: job boards (see Sources). |
+| `[match]` | `min_score`, `max_items`, `new_hours` (NEW badge window), `required` (extra labels that also satisfy the field rule). |
+| `[keywords]` | `label = [points, "words"]`, matched in the title, employer and summary. |
+| `[title_penalties]` | Same format, negative points, title only. |
+| `[summary_penalties]` | Same format, summary only (e.g. clinical or mouse studies). |
+| `[exclude] employers` | Drops a job when the employer name or title contains any of these words. |
+
+Tune with points and words; the code does not need to change.
+
+## Run modes
+
+| Command | Output | State file | Use |
+|---|---|---|---|
+| `python job_digest.py` (= `preview`) | `preview.html`; the list with a short summary of each job on stdout | none changed | testing a profile |
+| `python job_digest.py local` | `local_digest.html`, opens a browser window when new jobs appear | `seen_local.json` | desktop scheduler |
+| `python job_digest.py page` | `DIGEST.md`, `docs/index.html` | `seen.json` | GitHub Actions + Pages |
+| `python job_digest.py mail` | email with new jobs | `seen_mail.json` | see [Mail](#mail) |
+
+The script stops with a clear message on Python < 3.11, a TOML error or an unknown position in `profile.toml`, and when every fetch fails (the existing page is kept).
+
+## Mail
+
+- Settings come from environment variables: `SMTP_USER`, `SMTP_PASS` (Gmail app password), `MAIL_TO`. Optional: `SMTP_HOST` (default `smtp.gmail.com`), `SMTP_PORT` (default `465`; SSL only, so `587` does not work).
+- Never put them in `profile.toml` or any committed file.
+- **GitHub Actions (optional).** Add them under **Settings** → **Secrets and variables** → **Actions**. In `.github/workflows/job-digest.yml`, add this step before `Save` and add `seen_mail.json` to the `git add` line of `Save`:
+
+  ```yaml
+        - name: Mail new jobs
+          run: python job_digest.py mail
+          env:
+            SMTP_USER: ${{ secrets.SMTP_USER }}
+            SMTP_PASS: ${{ secrets.SMTP_PASS }}
+            MAIL_TO: ${{ secrets.MAIL_TO }}
+  ```
+
+- **Local** (PowerShell; on macOS/Linux use `export SMTP_USER=...`):
+
+  ```powershell
+  $env:SMTP_USER = "you@gmail.com"; $env:SMTP_PASS = "your app password"; $env:MAIL_TO = "you@example.org"
+  python job_digest.py mail
+  ```
+
+## Scheduling
+
+**GitHub Actions.** `.github/workflows/job-digest.yml` runs `page` four times a day and commits `DIGEST.md`, `seen.json` and `docs/`. Cron times are UTC: edit the `cron:` lines for your time zone (08:00 at UTC−5 is `0 13 * * *`). Scheduled runs can start late; **Run workflow** runs it now.
+
+**Windows** (PowerShell, daily at 08, 12, 17 and 21):
+
+```powershell
+$repo = "C:\path\to\job-digest"
+$pyw  = (Get-Command pythonw.exe).Source
+$act  = New-ScheduledTaskAction -Execute $pyw -Argument "job_digest.py local" -WorkingDirectory $repo
+$trg  = 8, 12, 17, 21 | ForEach-Object { New-ScheduledTaskTrigger -Daily -At "$($_):00" }
+$set  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+Register-ScheduledTask -TaskName JobDigest -Action $act -Trigger $trg -Settings $set -Force
+```
+
+- If `Get-Command` finds no `pythonw.exe`, set `$pyw` to its full path. It sits next to `python.exe` (`where.exe python`).
+- Output and errors go to `local_run.log`.
+
+**macOS / Linux** (`crontab -e`, local time):
+
+```
+0 8,12,17,21 * * * cd /path/to/job-digest && python3 job_digest.py local >> local_run.log 2>&1
+```
+
+cron may not be able to open a browser window; `local_digest.html` is still written. Use `mail` for a notification.
+
+## `/jobs` in Claude Code
+
+`/jobs` runs the preview, reads your `me.md` and picks the 5 best fits. For each: one line on why it fits, one on what to check (deadline, visa or citizenship, start date). It opens the ad only when the summary leaves one of these out. Run `/setup` first.
+
+## Privacy
+
+- Your CV is never committed. `me.md`, `private/` and `*.pdf`, `*.docx`, `*.doc`, `*.hwp`, `*.hwpx` are gitignored; keep the CV in `private/`.
+- `me.md` holds no name, email, phone number or address.
+- Before you push, `git remote -v` should show your own repo.
+- If the repo is public, `profile.toml`, `DIGEST.md` and the Pages page are public too. GitHub Pages on a private repo requires a paid plan.
+
+## Sources
+
+Tested feeds; add any of them to `[search] sources`:
+
+| Source | URL |
+|---|---|
+| Inside Higher Ed Careers (default) | `https://careers.insidehighered.com` |
+| Science Careers | `https://jobs.sciencecareers.org` |
+| Nature Careers (worldwide; locations end in a country code such as `(CN)`, so `countries` applies) | `https://www.nature.com/naturecareers` |
+
+Other Madgex-based boards that serve `/jobsrss/` may work. PRs welcome; run `python test_job_digest.py` before opening one.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -4,3 +4,11 @@ __pycache__/
 seen_local.json
 local_digest.html
 local_run.log
+me.md
+private/
+# CVs and personal documents
+*.pdf
+*.docx
+*.doc
+*.hwp
+*.hwpx

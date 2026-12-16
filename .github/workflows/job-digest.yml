@@ -2,15 +2,16 @@ name: job-digest
 
 on:
   schedule:
-    # 한국시간 08, 12, 17, 21시 (UTC 기준으로 적음). GitHub 사정으로 몇십 분 늦게 돌 수 있음.
+    # Cron times are in UTC: 23, 3, 8 and 12 UTC = 08, 12, 17 and 21 at UTC+9. Edit them for your own hours.
+    # GitHub may start runs a few tens of minutes late.
     - cron: "0 23 * * *"
     - cron: "0 3 * * *"
     - cron: "0 8 * * *"
     - cron: "0 12 * * *"
-  workflow_dispatch: {}  # Actions 탭에서 수동 실행용
+  workflow_dispatch: {}  # manual run from the Actions tab
 
 permissions:
-  contents: write  # DIGEST.md와 seen.json을 저장소에 다시 저장
+  contents: write  # commit DIGEST.md, seen.json and docs back to the repo
 
 concurrency:
   group: job-digest

@@ -1,0 +1,18 @@
+# Computational biology postdoc: single-cell, spatial omics and gene regulation, any country.
+language = "en"
+utc_offset = 0
+note = "Computational biology postdoc ads, ranked by keyword match. Check the original ad before applying."
+
+positions = ["postdoc"]
+avoid = ["epidemiolog*, clinical trial*, nursing", "director*, manager*, coordinator*"]
+countries = []
+
+[topics]
+"single-cell" = "single-cell, scRNA-seq"
+"spatial omics" = "spatial transcriptomics, spatial omics"
+"gene regulation" = "gene regulatory network*, chromatin, epigenomic*"
+"machine learning" = "machine learning, deep learning"
+
+[fields]
+"computational biology" = "computational biolog*, bioinformatic*, systems biolog*"
+genomics = "genomic*, transcriptomic*"

@@ -1,0 +1,19 @@
+# Tenure-track ecology faculty in the US: community, landscape and global change ecology.
+language = "en"
+utc_offset = 0
+note = "Ecology faculty ads in the US, ranked by keyword match. Check the original ad before applying."
+
+positions = ["faculty"]
+avoid = ["postdoc*, post-doc*", "adjunct, visiting, part-time"]  # postdoc is not penalized unless listed here
+countries = ["US"]
+
+topics = [
+  "community ecology", "landscape ecology", "biodiversity",
+  "climate change", "ecosystem", "species distribution",
+]
+
+# Table form: label = "words", so the page shows "ecology" rather than "ecolog".
+[fields]
+ecology = "ecolog*"
+evolution = "evolution*"
+"environmental science" = "environmental science"

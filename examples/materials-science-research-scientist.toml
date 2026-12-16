@@ -1,0 +1,18 @@
+# Materials science research scientist or national-lab staff scientist in the US: batteries, DFT, thin films.
+language = "en"
+utc_offset = 0
+note = "Materials science research scientist ads in the US, ranked by keyword match. Check the original ad before applying."
+
+positions = ["research scientist", "staff"]
+avoid = ["biomedical, clinical", "intern, internship, technician*"]
+countries = ["US"]
+
+[topics]
+batteries = "battery, energy storage, electrolyte*"
+"computational materials" = "DFT, density functional theory, molecular dynamics, materials informatics"
+"thin films" = "thin film, epitaxy, epitaxial"
+
+[fields]
+materials = "materials science, materials engineering, metallurg*"
+chemistry = "*chemistry, chemical engineering"
+"condensed matter" = "condensed matter, solid-state"
