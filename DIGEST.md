@@ -1,6 +1,6 @@
 # 공고 다이제스트
 
-조건에 맞는 공고 7건 · 최근 24시간 새 공고 1건 · 마지막 갱신 2026-12-20 23:06 UTC+9
+조건에 맞는 공고 7건 · 최근 24시간 새 공고 1건 · 마지막 갱신 2026-12-21 02:03 UTC+9
 
 1. 🆕 **[Research Associate-Plant Pathology (Dutta)](https://careers.insidehighered.com/job/3589748/research-associate-plant-pathology-dutta-/)** (점수 4)  
    The University of Georgia · Tifton Area · 게시 2026-12-19  
