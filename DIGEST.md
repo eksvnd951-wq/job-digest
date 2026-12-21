@@ -1,16 +1,16 @@
 # 공고 다이제스트
 
-조건에 맞는 공고 7건 · 최근 24시간 새 공고 1건 · 마지막 갱신 2026-12-21 02:03 UTC+9
+조건에 맞는 공고 7건 · 최근 24시간 새 공고 0건 · 마지막 갱신 2026-12-21 10:56 UTC+9
 
-1. 🆕 **[Research Associate-Plant Pathology (Dutta)](https://careers.insidehighered.com/job/3589748/research-associate-plant-pathology-dutta-/)** (점수 4)  
-   The University of Georgia · Tifton Area · 게시 2026-12-19  
-   맞는 이유: plant, research scientist
-2. **[Post Doctoral Fellow](https://careers.insidehighered.com/job/3579702/post-doctoral-fellow/)** (점수 6)  
+1. **[Post Doctoral Fellow](https://careers.insidehighered.com/job/3579702/post-doctoral-fellow/)** (점수 6)  
    Clemson University · Clemson University · 게시 2026-11-25  
    맞는 이유: plant, agriculture, postdoc
-3. **[Postdoctoral Research Scientist & Grants Coord](https://careers.insidehighered.com/job/3543990/postdoctoral-research-scientist-and-grants-coord/)** (점수 6)  
+2. **[Postdoctoral Research Scientist & Grants Coord](https://careers.insidehighered.com/job/3543990/postdoctoral-research-scientist-and-grants-coord/)** (점수 6)  
    Kentucky State University · Frankfort, KY · 게시 2026-08-25  
    맞는 이유: agriculture, postdoc, research scientist
+3. **[Research Associate-Plant Pathology (Dutta)](https://careers.insidehighered.com/job/3589748/research-associate-plant-pathology-dutta-/)** (점수 4)  
+   The University of Georgia · Tifton Area · 게시 2026-12-19  
+   맞는 이유: plant, research scientist
 4. **[Post-Doctoral Associate - Pickering Lab](https://careers.insidehighered.com/job/3583018/post-doctoral-associate-pickering-lab/)** (점수 4)  
    The University of Georgia · Athens Area · 게시 2026-12-05  
    맞는 이유: crop, postdoc
