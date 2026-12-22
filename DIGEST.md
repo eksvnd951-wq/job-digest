@@ -1,6 +1,6 @@
 # 공고 다이제스트
 
-조건에 맞는 공고 7건 · 최근 24시간 새 공고 0건 · 마지막 갱신 2026-12-22 18:48 UTC+9
+조건에 맞는 공고 7건 · 최근 24시간 새 공고 0건 · 마지막 갱신 2026-12-23 00:36 UTC+9
 
 1. **[Post Doctoral Fellow](https://careers.insidehighered.com/job/3579702/post-doctoral-fellow/)** (점수 6)  
    Clemson University · Clemson University · 게시 2026-11-25  
