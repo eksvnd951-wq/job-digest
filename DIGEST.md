@@ -1,6 +1,6 @@
 # 공고 다이제스트
 
-조건에 맞는 공고 7건 · 최근 24시간 새 공고 1건 · 마지막 갱신 2026-12-25 00:28 UTC+9
+조건에 맞는 공고 7건 · 최근 24시간 새 공고 1건 · 마지막 갱신 2026-12-25 03:30 UTC+9
 
 1. 🆕 **[Post-Doctoral Associate - MAHMUD](https://careers.insidehighered.com/job/3591186/post-doctoral-associate-mahmud/)** (점수 4)  
    The University of Georgia · Athens Area · 게시 2026-12-24  
